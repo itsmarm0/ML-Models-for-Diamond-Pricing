@@ -3,7 +3,6 @@
 This project explores the **Diamond Dataset** through exploratory data analysis and applies multiple machine learning algorithms to predict diamond prices.  
 The focus is on understanding feature relationships, building predictive models, and evaluating their performance.
 
----
 
 ## Project Overview
 
