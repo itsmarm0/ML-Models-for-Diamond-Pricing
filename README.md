@@ -1,16 +1,13 @@
-# Diamond Price Prediction Using Machine Learning 
+# Diamond Dataset 
 
-This project explores the **Diamond Dataset** through exploratory data analysis and applies multiple machine learning algorithms to predict diamond prices.  
-The focus is on understanding feature relationships, building predictive models, and evaluating their performance.
+Project Overview:
+This project was an experiment on Diamond Dataset.It was followed by the application of machine learning algorithms to predict diamond prices based on their attributes. The dataset includes features such as carat, cut, color, clarity, and price.
 
+Machine Learning Models used:
+K-Nearest Neighbors (KNN) Used for regression tasks. KNN was sensitive to the choice of k and feature scaling.It captured local patterns but struggled with outliers.
 
-## Project Overview
+Support Vector Machines (SVM) with different kernels: SVM showed strong performance in capturing nonlinear relationships but required careful tuning of hyperparameters.
 
-- Performed **exploratory data analysis ** to understand key features such as carat, cut, color, clarity, and their relationships with price.
-- Implemented machine learning models including:
-  - **K-Nearest Neighbors (KNN)**
-  - **Support Vector Machine (SVM)**
-- Evaluated model performance using:
-  - **Accuracy**
-  - **Confusion Matrix**
-- Visualized important feature relationships to better understand the dataset and model behavior.
+Linear Regression: It highlighted the linear dependency between carat and price but was limited in capturing complex interactions.
+
+Decision Tree & Random Forest: They handled categorical features well and provided insights into feature importance. Random Forest improved generalization and reduced overfitting.
