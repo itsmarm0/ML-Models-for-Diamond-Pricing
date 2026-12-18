@@ -1,83 +1,158 @@
-# Machine Learning Models for Diamond Pricing
+# Diamond Price Classification Using Machine Learning
 
-An academic data analysis and machine learning project investigating how physical and quality attributes relate to diamond prices, and whether those attributes can predict a diamond's relative price tier.
+A machine learning project exploring how diamond characteristics influence pricing and how accurately different models can classify diamonds into price categories.
 
-**Task:** Four-class classification (Low, Mid, High, Very High)  
-**Dataset:** 53,940 diamond records (53,775 after cleaning)  
-**Tools:** Python, pandas, NumPy, Matplotlib, scikit-learn, Jupyter
+Originally developed as a university project, this work was later revisited to improve the data preprocessing, evaluation process, and reliability of the results.
 
-Start with [the corrected analysis notebook](diamond_price_analysis.ipynb) or run the evaluation script. The [original university notebook](final%20project.ipynb) remains available as an archival record.
+## Project Overview
 
-## Research questions
+The goal of this project was to analyze the relationship between diamond attributes and price, then compare several machine learning algorithms for predicting price ranges.
 
-- How do carat, cut, colour, clarity and dimensions relate to price?
-- How well can different classifiers predict relative price tiers from diamond attributes?
-- How do models compare against a simple majority-class baseline?
+Rather than predicting an exact price, the models classify diamonds into four categories: **Low, Mid, High, and Very High**, based on their characteristics.
 
-## Data and methodology
+The project covers exploratory data analysis, data cleaning, feature preprocessing, model training, and performance evaluation.
 
-The included [CSV dataset](Diamond%20dataset/diamonds.csv) contains carat, cut, color, clarity, depth, table, price and three dimensions (x, y, z), plus a row index.
+## Dataset
 
-1. Remove the row index, missing values, invalid non-positive dimensions/carat/price and exact duplicate records.
-2. Explore the price distribution, the carat–price relationship and price summaries by cut.
-3. Use a reproducible group-aware holdout split (43,022 training rows; 10,753 test rows). Identical feature vectors remain in the same partition.
-4. Define price tiers using quartiles of **training prices only**: 954, 2,409 and 5,330 in dataset price units. Apply these boundaries to both partitions.
-5. Fit one-hot encoding and numeric scaling inside scikit-learn pipelines, using training data only.
-6. Compare fixed model configurations on the same held-out test set, using accuracy and macro F1.
+The dataset contains **53,940 diamond records**, including:
 
-Actual price and price-derived labels are never input features. The original notebook included actual price among its predictors, causing target leakage; its near-perfect scores should not be treated as valid evidence of generalization.
+- **Carat:** Diamond weight
+- **Cut:** Quality of the cut
+- **Color:** Diamond color grade
+- **Clarity:** Presence of internal or external imperfections
+- **Depth and Table:** Proportional measurements
+- **Dimensions:** Length, width, and depth (x, y, z)
+- **Price:** Used to define the target categories
 
-## Results
+After removing invalid entries and duplicate records, **53,775 observations** remained for analysis.
 
-The following results were reproduced on the exact bundled CSV with Python 3.12, pandas 2.2.3, NumPy 2.3.5 and scikit-learn 1.8.0 (random seed 42).
+## Approach
+
+The project follows a straightforward machine learning workflow:
+
+1. **Data cleaning:** Removed missing values, invalid measurements, and duplicate records.
+2. **Exploratory analysis:** Examined price distributions and relationships between features such as carat, cut, and price.
+3. **Data splitting:** Created reproducible training and testing sets while keeping identical feature combinations together.
+4. **Feature preprocessing:** Applied numerical scaling and categorical encoding using scikit-learn pipelines.
+5. **Model training:** Trained and compared multiple classification algorithms.
+6. **Evaluation:** Measured performance using accuracy and macro F1-score, with a simple baseline for comparison.
+
+Price categories were defined using quartiles calculated from the training data only. The actual price was excluded from model inputs to prevent data leakage.
+
+## Models and Results
+
+Seven approaches were evaluated, including a majority-class baseline.
 
 | Model | Accuracy | Macro F1 |
 |---|---:|---:|
-| Random forest | 93.02% | 92.99% |
-| Neural network (MLP) | 92.94% | 92.91% |
-| Logistic regression | 92.23% | 92.22% |
-| Decision tree | 91.58% | 91.56% |
-| K-nearest neighbors | 88.76% | 88.74% |
+| **Random Forest** | **93.02%** | **92.99%** |
+| Neural Network (MLP) | 92.94% | 92.91% |
+| Logistic Regression | 92.23% | 92.22% |
+| Decision Tree | 91.58% | 91.56% |
+| K-Nearest Neighbors | 88.76% | 88.74% |
 | Linear SVM | 85.56% | 85.46% |
-| Majority-class baseline | 25.52% | 10.17% |
+| Majority-Class Baseline | 25.52% | 10.17% |
 
-Random forest and MLP achieved the strongest observed results; logistic regression was also competitive. These values describe a single holdout benchmark, not independently verified production performance. The notebook produces a model comparison chart and a confusion matrix for the preselected random forest.
+**Random Forest achieved the highest accuracy at 93.02%,** closely followed by the neural network.
 
-## Run locally
+Logistic Regression also performed well, showing that a relatively simple model can still be competitive for this classification task.
 
-Use Python 3.10 or later and run these commands from the repository root:
+These results were obtained using a single held-out test set with a fixed random seed (`42`). They provide a useful comparison of the models but should not be interpreted as production-level performance.
+
+## What I Learned
+
+One of the most important parts of revisiting this project was identifying and correcting target leakage in the original implementation.
+
+The initial notebook included price information among the predictors, which resulted in unrealistically high evaluation scores. Removing that information and restructuring the training process led to a more reliable comparison.
+
+This project helped me gain practical experience with:
+
+- Cleaning and exploring real-world datasets
+- Preparing numerical and categorical features for machine learning
+- Building reproducible training and evaluation pipelines
+- Comparing classification algorithms using appropriate metrics
+- Identifying target leakage and other evaluation issues
+- Understanding the trade-offs between model complexity and performance
+
+## Technologies Used
+
+**Language:** Python
+
+**Libraries:** pandas, NumPy, Matplotlib, scikit-learn
+
+**Environment:** Jupyter Notebook
+
+## Getting Started
+
+Clone the repository and navigate to the project folder:
+
+```bash
+git clone https://github.com/itsmarm0/ML-Models-for-Diamond-Pricing.git
+cd ML-Models-for-Diamond-Pricing
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
-# macOS/Linux:
+```
+
+Activate it:
+
+**Windows (PowerShell):**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
 source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+```
+
+Install the dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Run the automated tests and model evaluation:
+
+```bash
 python -m unittest -v test_analysis.py
 python analysis.py
+```
+
+To explore the analysis interactively:
+
+```bash
 jupyter lab
 ```
 
-Open `diamond_price_analysis.ipynb` in Jupyter and run all cells. The included CSV is loaded from its repository-relative path. Model training can take several minutes depending on the computer.
+Open `diamond_price_analysis.ipynb` and run the notebook cells.
 
-## Repository structure
+## Repository Structure
 
-| File | Purpose |
+| File | Description |
 |---|---|
-| `diamond_price_analysis.ipynb` | Improved exploratory analysis, model comparison and error analysis |
-| `analysis.py` | Reusable data preparation, splitting, model pipelines and evaluation |
-| `test_analysis.py` | Automated checks for data cleaning, target leakage, split isolation, training-only thresholds and reproducibility |
-| `requirements.txt` | Python dependencies |
-| `Diamond dataset/diamonds.csv` | Original dataset |
-| `final project.ipynb` | Original university work, retained for reference |
+| `diamond_price_analysis.ipynb` | Updated data exploration, model comparison, and error analysis |
+| `analysis.py` | Data preprocessing, model training, and evaluation |
+| `test_analysis.py` | Automated tests for data integrity and reproducibility |
+| `requirements.txt` | Project dependencies |
+| `Diamond dataset/diamonds.csv` | Diamond dataset |
+| `final project.ipynb` | Original university notebook, kept for reference |
 
-## Limitations
+## Limitations and Future Improvements
 
-- This is relative price-tier classification, not exact price regression, a retail estimate or a diamond appraisal.
-- The original dataset's source, collection date and licence were not documented in the repository. Verify them before additional redistribution or external reuse.
-- The comparison uses a single group-aware train/test split. Future work should perform group-aware cross-validation and tune on training data, then evaluate using an independent test set.
-- Associations between features and price do not establish causation.
+While the models performed well on the test dataset, there are several opportunities to extend the project:
+
+- Use cross-validation for a more thorough assessment of model performance.
+- Explore hyperparameter optimization to improve model selection.
+- Investigate feature importance and model interpretability.
+- Evaluate performance on an independent dataset.
+- Extend the project to predict continuous diamond prices using regression models.
+
+The dataset's original source and licensing information also need to be verified before redistribution or external reuse.
 
 ## Author
 
-Maryam Mohammadi — Computer Science university project.
+**Maryam Mohammadi**
